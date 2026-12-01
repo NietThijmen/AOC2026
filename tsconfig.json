@@ -12,6 +12,10 @@
     "declarationMap": true,
     "outDir": "./dist",
     "rootDir": "./src",
+    "baseUrl": ".",
+    "paths": {
+      "#tools/*": ["src/tools/*"]
+    },
     "types": ["bun"]
   },
   "include": ["src/**/*"],

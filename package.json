@@ -7,6 +7,9 @@
     "aoc-2026": "./dist/index.js"
   },
   "type": "module",
+  "imports": {
+    "#tools/*": "./src/tools/*"
+  },
   "scripts": {
     "postinstall": "bunli generate",
     "dev": "bun run src/index.ts",

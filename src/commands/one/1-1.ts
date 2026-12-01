@@ -1,5 +1,5 @@
 import { defineCommand } from "@bunli/core";
-import readInput from "../../tools/read-input";
+import readInput from "#tools/read-input";
 
 const OneOne = defineCommand({
   name: "1-1",
