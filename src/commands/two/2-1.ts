@@ -1,5 +1,4 @@
-import { defineCommand } from "@bunli/core";
-import readInput from "#tools/read-input";
+import generateDay from "#tools/generate-day";
 
 enum Colors {
   red = "r",
@@ -12,11 +11,10 @@ enum Colors {
 
 const order = [Colors.red, Colors.orange, Colors.yellow, Colors.green, Colors.blue, Colors.violet];
 
-const TwoOne = defineCommand({
-  name: "2-1",
-  description: "Solve the first part of the second day",
-  handler: async () => {
-    const input = await readInput("2", "1");
+export default generateDay({
+  day: 2,
+  part: 1,
+  callback: (input) => {
     let length = 0;
     let currentColor = order[0];
 
@@ -36,5 +34,3 @@ const TwoOne = defineCommand({
     console.log(length);
   },
 });
-
-export default TwoOne;

@@ -1,5 +1,4 @@
-import { defineCommand } from "@bunli/core";
-import readInput from "#tools/read-input";
+import generateDay from "#tools/generate-day";
 
 /**
  * Just a readability enum for the colors.
@@ -14,7 +13,6 @@ enum Color {
 }
 
 const order: Color[] = [Color.red, Color.orange, Color.yellow, Color.green, Color.blue, Color.violet];
-
 
 const addColorsToArray = (array: Color[], color: Color, count: number) => {
   for(let i = 0; i < count; i++) {
@@ -32,8 +30,6 @@ const reorderInput = (
 ): Color[] => {
   let colorCount = new Map<Color, number>();
   let output: Color[] = [];
-  let ready = false;
-
 
   // set the initial color count
   for (const color of input) {
@@ -51,8 +47,6 @@ const reorderInput = (
     console.info(`[BEFORE] Color: ${color}, Count: ${count}`);
   }
 
-
-
   if(colorCount.get(start) !== 0) {
     output = addColorsToArray(output, start, colorCount.get(start) || 0);
     colorCount.set(start, 0);
@@ -69,14 +63,12 @@ const reorderInput = (
   return output;
 };
 
-const TwoTwo = defineCommand({
-  name: "2-2",
-  description: "Solve the second part of the second day",
-  handler: async () => {
-    const input = await readInput("2", "2");
+export default generateDay({
+  day: 2,
+  part: 2,
+  callback: (input) => {
     let length = 0;
     let currentColor = order[0];
-
 
     let chars = input.trim().split("") as Color[];
     console.info(`Unordered input: ${chars.join("")}`);
@@ -98,5 +90,3 @@ const TwoTwo = defineCommand({
     console.log(length);
   },
 });
-
-export default TwoTwo;

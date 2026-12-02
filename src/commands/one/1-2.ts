@@ -1,12 +1,9 @@
-import { defineCommand } from "@bunli/core";
-import readInput from "#tools/read-input";
+import generateDay from "#tools/generate-day";
 
-const OneTwo = defineCommand({
-  name: "1-2",
-  description: "Solve the second part of the first day",
-  handler: async () => {
-    const input = await readInput("1", "2");
-
+export default generateDay({
+  day: 1,
+  part: 2,
+  callback: (input) => {
     const inputCount = new Map<number, number>();
     for (const line of input.split("\n")) {
       const number = parseInt(line);
@@ -20,5 +17,3 @@ const OneTwo = defineCommand({
     console.log(multiplication);
   },
 });
-
-export default OneTwo;
