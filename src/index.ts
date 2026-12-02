@@ -4,6 +4,8 @@ import { createCLI } from "@bunli/core";
 const commands = [
   (await import("./commands/one/1-1.js")).default,
   (await import("./commands/one/1-2.js")).default,
+  (await import("./commands/two/2-1.js")).default,
+  (await import("./commands/two/2-2.js")).default,
 ]
 
 const cli = await createCLI({
